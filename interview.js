@@ -2502,3 +2502,75 @@ for (let i = nums.length - 1; i >= 0; i--) {
     revNums.push(nums[i]);
 }
 console.log(revNums);
+
+function findLargest(arr){
+    let largest = -Infinity;
+    for(let i = 0;i<=arr.length;i++){
+        if(arr[i] > largest){
+            largest = arr[i];
+        }
+    }
+    return largest;
+}
+console.log(findLargest([6,7,8,3,4,5,2]));
+
+
+function secondLargest(arr){
+    let largest = -Infinity;
+    let secondLargest = -Infinity;
+
+    for(let i = 0;i <= arr.length;i++){
+        if(arr[i] > largest){
+            secondLargest = largest;
+            largest = arr[i];
+        }else if(arr[i] > secondLargest && arr[i] != largest){
+            secondLargest = arr[i];
+        }
+    }
+    return secondLargest;
+}
+console.log(secondLargest([7,81,9,4,5,3,2]));
+
+function reverseString(str){
+    let reversed = "";
+    for(let i = str.length - 1;i >= 0;i--){
+        reversed += str[i];
+    }
+    return reversed;
+}
+console.log(reverseString("Hellow"));
+
+function isStringPalindrome(str){
+    let reversed = "";
+    for(let i = str.length - 1;i>= 0;i--){
+        reversed += str[i];
+    }
+    if(reversed === str){
+        return true
+    }
+    return false;
+}
+console.log(isStringPalindrome("mam"));
+console.log(isStringPalindrome("Mam"));
+
+function fibonacci(n){
+    if(n < 1) return n;
+
+    let a = 0;
+     let b = 1;
+    for(let i = 0;i < n;i++){
+        console.log(a);
+        let next = a + b;
+        a = b;
+        b = next;
+    }
+}
+fibonacci(10)
+
+function fibo(n){
+    if(n <= 1) return n;
+
+    return fibo(n -2) + fibo(n - 1);
+}
+const response = fibo(7);
+console.log(response);
